@@ -26,13 +26,13 @@
             <div class="{{ $errors->has('nik') ? 'ada-galat' : '' }}">
                 <label for="nik">NIK</label>
                 <input type="text" id="nik" name="nik" value="{{ old('nik', $pelanggan->nik) }}" maxlength="16" inputmode="numeric">
-                <div class="bantuan">16 digit sesuai KTP</div>
+                <div class="bantuan">16 digit sesuai KTP.</div>
                 @error('nik') <div class="galat">{{ $message }}</div> @enderror
             </div>
             <div class="{{ $errors->has('no_sim') ? 'ada-galat' : '' }}">
                 <label for="no_sim">Nomor SIM</label>
                 <input type="text" id="no_sim" name="no_sim" value="{{ old('no_sim', $pelanggan->no_sim) }}" maxlength="14" inputmode="numeric">
-                <div class="bantuan">12 sampai 14 digit</div>
+                <div class="bantuan">12 sampai 14 digit.</div>
                 @error('no_sim') <div class="galat">{{ $message }}</div> @enderror
             </div>
             <div class="{{ $errors->has('telepon') ? 'ada-galat' : '' }}">
