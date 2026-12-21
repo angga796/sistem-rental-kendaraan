@@ -7,9 +7,13 @@
     <div class="kepala-aksi"><a href="{{ route('pelanggan.create') }}" class="btn btn-utama"><x-icon name="plus"/> Tambah pelanggan</a></div>
 </div>
 
-<div class="kartu">
+<div class="pelanggan-ringkas">
+    <div class="pelanggan-info"><span class="pelanggan-info-ikon"><x-icon name="users"/></span><div><b>{{ $pelanggan->total() }}</b><small>Pelanggan terdaftar</small></div></div>
+    <div class="pelanggan-info"><span class="pelanggan-info-ikon"><x-icon name="receipt"/></span><div><b>{{ $pelanggan->sum('transaksis_count') }}</b><small>Riwayat sewa di halaman ini</small></div></div>
+</div>
+<div class="kartu pelanggan-kartu">
     <form class="filter" method="GET" action="{{ route('pelanggan.index') }}">
-        <div class="cari"><x-icon name="search"/><input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama, NIK, atau nomor telepon"></div>
+        <div class="cari"><x-icon name="search"/><input id="cari-pelanggan" type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama, NIK, atau nomor telepon" autocomplete="off"></div>
         <button class="btn" type="submit">Cari</button>
         @if (request('q')) <a href="{{ route('pelanggan.index') }}" class="btn">Atur ulang</a> @endif
     </form>
@@ -18,7 +22,7 @@
             <thead><tr><th>Kode</th><th>Nama</th><th>NIK</th><th>No. SIM</th><th>Telepon</th><th class="tengah">Sewa</th>@if (auth()->user()->isAdmin())<th></th>@endif</tr></thead>
             <tbody>
             @forelse ($pelanggan as $p)
-                <tr>
+                <tr class="baris-pelanggan" data-cari="{{ strtolower($p->kode.' '.$p->nama.' '.$p->nik.' '.$p->no_sim.' '.$p->telepon.' '.$p->alamat) }}">
                     <td class="mono kecil">{{ $p->kode }}</td>
                     <td class="sel-utama"><b>{{ $p->nama }}</b><small>{{ \Illuminate\Support\Str::limit($p->alamat, 42) }}</small></td>
                     <td class="mono kecil">{{ $p->nik }}</td>
@@ -40,7 +44,28 @@
             @endforelse
             </tbody>
         </table>
+        <div class="pelanggan-tidak-ada" id="hasil-kosong" hidden>Tidak ada pelanggan pada halaman ini yang cocok dengan pencarian.</div>
     </div>
     @include('partials.paging', ['data' => $pelanggan])
 </div>
+@push('skrip')
+<script>
+(() => {
+    const input = document.getElementById('cari-pelanggan');
+    if (!input) return;
+    const rows = [...document.querySelectorAll('.baris-pelanggan')];
+    const empty = document.getElementById('hasil-kosong');
+    input.addEventListener('input', () => {
+        const query = input.value.trim().toLocaleLowerCase('id');
+        let shown = 0;
+        rows.forEach(row => {
+            const match = row.dataset.cari.includes(query);
+            row.hidden = !match;
+            if (match) shown++;
+        });
+        empty.hidden = shown > 0 || query === '';
+    });
+})();
+</script>
+@endpush
 @endsection
