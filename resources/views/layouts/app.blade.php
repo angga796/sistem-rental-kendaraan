@@ -5,12 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('judul') · Laju Rental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
 @include('partials.icons')
 <div class="app">
-    <aside class="sisi">
+    <aside class="sisi" id="menu-samping">
         <div class="merk">
             <div class="merk-tanda">LR</div>
             <div><b>Laju Rental</b><small>Sistem rental kendaraan</small></div>
@@ -49,8 +52,11 @@
     <div class="utama">
         <div class="atas">
             <b>Laju Rental</b>
-            <button type="button" id="tombol-menu" aria-label="Buka menu">&#9776;</button>
+            <button type="button" id="tombol-menu" class="tombol-hamburger" aria-label="Buka menu" aria-controls="menu-samping" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
         </div>
+        <button type="button" class="menu-latar" aria-label="Tutup menu" tabindex="-1"></button>
         <main class="isi">
             @if (session('sukses'))
                 <div class="notif notif-sukses"><x-icon name="circle-check"/> <div>{{ session('sukses') }}</div></div>
