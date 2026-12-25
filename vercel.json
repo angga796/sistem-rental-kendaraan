@@ -9,7 +9,7 @@
     },
     "routes": [
         {
-            "src": "/(css|js|fonts)/(.*)",
+            "src": "/(css|js|fonts|img|images)/(.*)",
             "dest": "/$1/$2"
         },
         {
